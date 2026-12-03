@@ -1,9 +1,15 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import { useCart } from "./CartContext";
+
 export default function PassButton({ passId, children, className }) {
+  const cart = useCart();
+  const router = useRouter();
+
   const choose = () => {
-    window.dispatchEvent(new CustomEvent("pawbeans:select-pass", { detail: passId }));
-    document.getElementById("order")?.scrollIntoView({ behavior: "smooth" });
+    cart.setPassId(passId);
+    router.push("/order");
   };
 
   return (

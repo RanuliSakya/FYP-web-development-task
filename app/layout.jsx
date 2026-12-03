@@ -1,4 +1,5 @@
 import { Fraunces, Nunito } from "next/font/google";
+import { CartProvider } from "@/components/CartContext";
 import "./globals.css";
 
 const display = Fraunces({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-display" });
@@ -18,7 +19,9 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body>{children}</body>
+      <body>
+        <CartProvider>{children}</CartProvider>
+      </body>
     </html>
   );
 }

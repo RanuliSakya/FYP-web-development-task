@@ -1,5 +1,4 @@
 import Mascot from "@/components/Mascot";
-import OrderBuilder from "@/components/OrderBuilder";
 import PassButton from "@/components/PassButton";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -26,7 +25,7 @@ export default function Home() {
                 Order ahead, pick a cuddle pass, and we&apos;ll have your seat ready.
               </p>
               <div className="hero-actions">
-                <a href="#order" className="btn btn-primary">Build your order</a>
+                <Link href="/order" className="btn btn-primary">Order coffee</Link>
                 <a href="#pricing" className="btn btn-secondary">See cuddle passes</a>
               </div>
             </div>
@@ -56,16 +55,6 @@ export default function Home() {
             <div className="section-cta">
               <Link href="/purr-friends" className="btn btn-secondary">Meet our Purr Friends 🐱</Link>
             </div>
-          </div>
-        </section>
-
-        {/* 4. Interactive element */}
-        <section id="order" className="section section-tint">
-          <div className="container">
-            <p className="eyebrow">Order ahead</p>
-            <h2>Build your Paw Beans order</h2>
-            <p className="section-lead">Tap + to add items. Mocha keeps an eye on your total.</p>
-            <OrderBuilder />
           </div>
         </section>
 

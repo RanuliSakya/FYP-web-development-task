@@ -42,7 +42,7 @@ export default function PurrFriendsPage() {
             </div>
             <div className="hero-actions">
               <Link href="/#pricing" className="btn btn-primary">See cuddle passes</Link>
-              <Link href="/#order" className="btn btn-secondary">Build your order</Link>
+              <Link href="/order" className="btn btn-secondary">Order coffee</Link>
             </div>
           </div>
         </section>
