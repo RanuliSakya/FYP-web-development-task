@@ -1,6 +1,9 @@
 import Mascot from "@/components/Mascot";
 import OrderBuilder from "@/components/OrderBuilder";
 import PassButton from "@/components/PassButton";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+import Link from "next/link";
 import { features, formatLKR, passes, prompts } from "@/lib/data";
 
 export default function Home() {
@@ -8,20 +11,7 @@ export default function Home() {
 
   return (
     <>
-      <header className="site-header">
-        <div className="container header-inner">
-          <a href="#top" className="logo" aria-label="Paw Beans home">
-            <span aria-hidden="true">🐾</span> Paw Beans
-          </a>
-          <nav className="nav" aria-label="Main">
-            <a href="#features">Why us</a>
-            <a href="#order">Menu</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#built">How we built this</a>
-          </nav>
-          <a href="#order" className="btn btn-primary btn-small">Order now</a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main id="top">
         {/* 1. Name, tagline, button + 2. mascot speaks */}
@@ -62,6 +52,9 @@ export default function Home() {
                   <p>{f.body}</p>
                 </article>
               ))}
+            </div>
+            <div className="section-cta">
+              <Link href="/purr-friends" className="btn btn-secondary">Meet our Purr Friends 🐱</Link>
             </div>
           </div>
         </section>
@@ -132,14 +125,7 @@ export default function Home() {
       </main>
 
       {/* 7. Footer */}
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <p className="logo"><span aria-hidden="true">🐾</span> Paw Beans</p>
-          <p>
-            Made by <strong>Ranuli Sakya</strong> · Built in 15 minutes with AI
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
